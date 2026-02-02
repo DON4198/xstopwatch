@@ -1,21 +1,19 @@
 import { useEffect, useState } from "react";
 
 function Stopwatch() {
-  const [time, setTime] = useState(0); // time in seconds
+  const [secondsElapsed, setSecondsElapsed] = useState(0);
   const [isRunning, setIsRunning] = useState(false);
 
   useEffect(() => {
-    let intervalId = null;
+    let intervalId;
 
     if (isRunning) {
       intervalId = setInterval(() => {
-        setTime((prev) => prev + 1);
+        setSecondsElapsed((prev) => prev + 1);
       }, 1000);
     }
 
-    return () => {
-      if (intervalId) clearInterval(intervalId);
-    };
+    return () => clearInterval(intervalId);
   }, [isRunning]);
 
   const handleStartStop = () => {
@@ -24,23 +22,21 @@ function Stopwatch() {
 
   const handleReset = () => {
     setIsRunning(false);
-    setTime(0);
+    setSecondsElapsed(0);
   };
 
-  const minutes = Math.floor(time / 60);
-  const seconds = time % 60;
+  const minutes = Math.floor(secondsElapsed / 60);
+  const seconds = secondsElapsed % 60;
 
-  const formattedTime = `${minutes}:${seconds.toString().padStart(2, "0")}`;
+  const formattedTime = `${minutes}:${seconds
+    .toString()
+    .padStart(2, "0")}`;
 
   return (
     <div>
       <h1>Stopwatch</h1>
 
-      <p>
-        <strong>Time</strong>
-      </p>
-
-      <p>{formattedTime}</p>
+      <p>Time: {formattedTime}</p>
 
       <button onClick={handleStartStop}>
         {isRunning ? "Stop" : "Start"}
